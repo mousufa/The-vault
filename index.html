@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Vault — Idea Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="drawer-rail" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <p class="eyebrow">Personal Archive · Est. 2026</p>
+      <h1>The Vault</h1>
+      <p class="subhead">Every idea worth keeping — tech, pharma, and the curious in-between.</p>
+    </div>
+  </header>
+
+  <main class="drawer">
+    <section class="control-bar">
+      <div class="drawer-label">
+        <input id="searchInput" type="text" placeholder="Search the vault…" autocomplete="off" />
+      </div>
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-tab active" data-filter="all">All</button>
+        <button class="filter-tab" data-filter="Tech">Tech</button>
+        <button class="filter-tab" data-filter="Pharma">Pharma</button>
+        <button class="filter-tab" data-filter="Curious">Curious</button>
+      </div>
+      <div class="control-actions">
+        <button id="newEntryBtn" class="btn btn-primary">+ New entry</button>
+        <button id="exportBtn" class="btn btn-ghost" title="Download all entries as JSON">Export</button>
+        <label class="btn btn-ghost" title="Restore from a JSON backup">
+          Import
+          <input id="importInput" type="file" accept="application/json" hidden />
+        </label>
+      </div>
+    </section>
+
+    <p class="count-line" id="countLine"></p>
+
+    <section id="cardGrid" class="card-grid" aria-live="polite"></section>
+
+    <div id="emptyState" class="empty-state" hidden>
+      <p class="empty-stamp">EMPTY DRAWER</p>
+      <p>Nothing filed here yet. The next conversation worth remembering goes here.</p>
+    </div>
+  </main>
+
+  <!-- Entry editor modal -->
+  <div id="modalOverlay" class="modal-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h2 id="modalTitle">New entry</h2>
+        <button id="modalClose" class="modal-close" aria-label="Close">×</button>
+      </div>
+      <form id="entryForm">
+        <label class="field">
+          <span>Title</span>
+          <input id="fieldTitle" type="text" required placeholder="e.g. Medicine-label reader for blind patients" />
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Category</span>
+            <select id="fieldCategory">
+              <option>Tech</option>
+              <option>Pharma</option>
+              <option>Curious</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Tags <em>(comma separated)</em></span>
+            <input id="fieldTags" type="text" placeholder="e.g. accessibility, ai, thesis" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Summary <em>— paste the conversation takeaway here</em></span>
+          <textarea id="fieldSummary" rows="10" required placeholder="Paste the summary of what we concluded…"></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="deleteBtn" class="btn btn-danger" hidden>Delete entry</button>
+          <div class="modal-actions-right">
+            <button type="button" id="cancelBtn" class="btn btn-ghost">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save entry</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Read view modal -->
+  <div id="readOverlay" class="modal-overlay" hidden>
+    <div class="modal read-modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div>
+          <p class="read-stamp" id="readCategory"></p>
+          <h2 id="readTitle"></h2>
+          <p class="read-meta" id="readMeta"></p>
+        </div>
+        <button id="readClose" class="modal-close" aria-label="Close">×</button>
+      </div>
+      <div class="read-body" id="readBody"></div>
+      <div class="read-tags" id="readTags"></div>
+      <div class="modal-actions">
+        <button id="editFromRead" class="btn btn-ghost">Edit</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
